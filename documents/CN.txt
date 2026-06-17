@@ -1,0 +1,222 @@
+COMPUTER NETWORKS (CN) - STUDY NOTES
+======================================
+
+INTRODUCTION
+-------------
+A computer network is a set of computers sharing resources located on or provided by network nodes. Computers use common communication protocols to communicate.
+
+Types of Networks:
+- PAN (Personal Area Network): Very small range (Bluetooth, ~10m).
+- LAN (Local Area Network): Building or campus (~1km).
+- MAN (Metropolitan Area Network): City-wide (~100km).
+- WAN (Wide Area Network): Country or global (Internet).
+
+Network Topologies:
+- Bus: All devices share a single cable.
+- Star: All devices connected to a central hub/switch.
+- Ring: Each device connected to two others forming a ring.
+- Mesh: Every device connected to every other device.
+- Tree: Hierarchical combination of bus and star.
+- Hybrid: Combination of two or more topologies.
+
+OSI MODEL
+----------
+The OSI (Open Systems Interconnection) model has 7 layers:
+
+Layer 7 - Application Layer:
+- Provides network services to applications.
+- Protocols: HTTP, HTTPS, FTP, SMTP, DNS, SNMP, Telnet.
+
+Layer 6 - Presentation Layer:
+- Data translation, encryption, compression.
+- Formats: JPEG, MPEG, SSL/TLS.
+
+Layer 5 - Session Layer:
+- Establishes, manages, and terminates sessions.
+- Protocols: NetBIOS, RPC, PPTP.
+
+Layer 4 - Transport Layer:
+- End-to-end communication, error control, flow control.
+- Protocols: TCP, UDP.
+
+Layer 3 - Network Layer:
+- Logical addressing and routing.
+- Protocols: IP, ICMP, ARP, OSPF, BGP.
+- Devices: Router.
+
+Layer 2 - Data Link Layer:
+- Physical addressing (MAC), error detection.
+- Protocols: Ethernet, PPP, HDLC.
+- Devices: Switch, Bridge.
+
+Layer 1 - Physical Layer:
+- Transmission of raw bits over physical medium.
+- Devices: Hub, Repeater, Cables, NIC.
+
+Mnemonic: "All People Seem To Need Data Processing" (Application to Physical)
+
+TCP/IP MODEL
+-------------
+The TCP/IP model has 4 layers:
+1. Application Layer (maps to OSI layers 5, 6, 7)
+2. Transport Layer (maps to OSI layer 4)
+3. Internet Layer (maps to OSI layer 3)
+4. Network Access/Link Layer (maps to OSI layers 1, 2)
+
+TCP vs UDP:
+
+TCP (Transmission Control Protocol):
+- Connection-oriented.
+- Reliable, ordered delivery.
+- Flow control and congestion control.
+- Higher overhead.
+- Used by: HTTP, FTP, SMTP, SSH.
+
+UDP (User Datagram Protocol):
+- Connectionless.
+- Unreliable, no ordering guaranteed.
+- Faster, lower overhead.
+- Used by: DNS, VoIP, Video Streaming, DHCP, SNMP.
+
+IP ADDRESSING
+--------------
+IPv4:
+- 32-bit address (4 octets).
+- Format: 192.168.1.1
+- Classes:
+  - Class A: 1.0.0.0 – 126.255.255.255 (large networks)
+  - Class B: 128.0.0.0 – 191.255.255.255 (medium networks)
+  - Class C: 192.0.0.0 – 223.255.255.255 (small networks)
+  - Class D: 224.0.0.0 – 239.255.255.255 (multicast)
+  - Class E: 240.0.0.0 – 255.255.255.255 (reserved)
+- Private Ranges: 10.x.x.x, 172.16–31.x.x, 192.168.x.x
+
+IPv6:
+- 128-bit address.
+- Format: 2001:0db8:85a3:0000:0000:8a2e:0370:7334
+- Solves IPv4 exhaustion.
+- Built-in security (IPSec).
+
+Subnetting:
+- Divides a network into smaller sub-networks.
+- Subnet Mask: Identifies network and host portions.
+- CIDR (Classless Inter-Domain Routing): e.g., 192.168.1.0/24
+
+NAT (Network Address Translation):
+- Maps private IP addresses to a public IP.
+- Conserves public IP addresses.
+
+DNS (Domain Name System):
+- Translates domain names to IP addresses.
+- Hierarchy: Root → TLD (.com, .org) → Second-level → Sub-domain.
+- Record Types: A (IPv4), AAAA (IPv6), MX (mail), CNAME (alias), NS (name server).
+
+DHCP (Dynamic Host Configuration Protocol):
+- Automatically assigns IP addresses to devices.
+- Process: Discover → Offer → Request → Acknowledge.
+
+ROUTING
+--------
+Routing is the process of selecting paths for network traffic.
+
+Routing Algorithms:
+- Distance Vector: Each router shares its routing table with neighbors.
+  - Protocol: RIP (max 15 hops), IGRP.
+- Link State: Each router broadcasts link-state to all routers; builds complete topology map.
+  - Protocol: OSPF, IS-IS.
+- Path Vector: Used in inter-domain routing.
+  - Protocol: BGP (Border Gateway Protocol).
+
+Routing Table: Contains destination, next hop, metric, interface.
+
+ARP (Address Resolution Protocol):
+- Resolves IP address to MAC address.
+- ARP Cache stores recently resolved entries.
+- RARP: Reverse ARP (MAC to IP).
+
+NETWORK DEVICES
+----------------
+- Hub: Broadcasts to all ports; no intelligence; Layer 1.
+- Switch: Forwards to specific MAC address; Layer 2.
+- Router: Routes packets between networks using IP; Layer 3.
+- Bridge: Connects two LAN segments; Layer 2.
+- Gateway: Connects different network architectures; all layers.
+- Repeater: Amplifies signals; Layer 1.
+- Firewall: Filters network traffic based on rules.
+
+APPLICATION LAYER PROTOCOLS
+-----------------------------
+HTTP/HTTPS (Port 80/443):
+- Stateless protocol for web communication.
+- Methods: GET, POST, PUT, DELETE, PATCH, HEAD.
+- Status Codes: 200 OK, 301 Redirect, 404 Not Found, 500 Server Error.
+
+FTP (Port 20/21): File transfer protocol.
+SMTP (Port 25): Sending emails.
+POP3 (Port 110): Receiving emails.
+IMAP (Port 143): Email access from multiple devices.
+SSH (Port 22): Secure remote login.
+Telnet (Port 23): Unsecure remote login.
+DNS (Port 53): Domain name resolution.
+DHCP (Port 67/68): Dynamic IP assignment.
+SNMP (Port 161): Network management.
+
+TRANSPORT LAYER
+----------------
+TCP Three-Way Handshake (Connection Establishment):
+1. SYN: Client → Server
+2. SYN-ACK: Server → Client
+3. ACK: Client → Server
+
+TCP Four-Way Handshake (Connection Termination):
+1. FIN: Client → Server
+2. ACK: Server → Client
+3. FIN: Server → Client
+4. ACK: Client → Server
+
+Flow Control:
+- Sliding Window: Sender can send multiple frames before waiting for ACK.
+- Stop and Wait: Send one frame, wait for ACK.
+
+Congestion Control:
+- Slow Start: Begin with small congestion window, double each RTT.
+- Congestion Avoidance: Increase window by 1 each RTT after threshold.
+- Fast Retransmit: Retransmit on 3 duplicate ACKs.
+
+ERROR DETECTION AND CORRECTION
+--------------------------------
+Error Detection:
+- Parity Bit: Single bit added to make total 1s even or odd.
+- CRC (Cyclic Redundancy Check): Polynomial division; most common.
+- Checksum: Sum of all data segments.
+- Hamming Distance: Minimum number of bit changes between valid codewords.
+
+Error Correction:
+- Hamming Code: Can detect 2-bit and correct 1-bit errors.
+- Reed-Solomon: Used in CDs, DVDs.
+
+NETWORK SECURITY
+-----------------
+Encryption:
+- Symmetric: Same key for encryption and decryption (AES, DES).
+- Asymmetric: Public key encrypts, private key decrypts (RSA, ECC).
+
+SSL/TLS: Secure communication over the internet.
+HTTPS: HTTP over SSL/TLS.
+VPN: Creates encrypted tunnel over public network.
+Firewall: Packet filtering, stateful inspection, application gateway.
+
+Common Attacks:
+- DoS/DDoS: Overwhelm server with traffic.
+- Man-in-the-Middle: Intercept communication.
+- Phishing: Trick users into revealing credentials.
+- SQL Injection: Insert malicious SQL into input fields.
+- Spoofing: Forge identity (IP, MAC, ARP).
+- Sniffing: Capture packets (use encryption to prevent).
+
+Study Tips for Computer Networks:
+- Memorize all OSI layer protocols and devices.
+- Practice subnetting calculations.
+- Understand TCP vs UDP with real-world examples.
+- Draw the TCP handshake process from memory.
+- Focus on routing algorithms (RIP vs OSPF vs BGP).

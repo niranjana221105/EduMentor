@@ -1,0 +1,2 @@
+# FAISS index files are stored here after the knowledge base is built.
+# Run app.py once to auto-generate: index.faiss and index.pkl

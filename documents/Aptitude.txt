@@ -1,0 +1,131 @@
+APTITUDE - STUDY NOTES
+========================
+
+INTRODUCTION
+-------------
+Aptitude tests measure a person's ability to learn or develop skills.
+They are commonly used in campus placements and competitive exams.
+Main areas: Quantitative Aptitude, Logical Reasoning, Verbal Ability.
+
+NUMBER SYSTEM
+--------------
+Types of Numbers:
+- Natural Numbers: 1, 2, 3...
+- Whole Numbers: 0, 1, 2, 3...
+- Integers: ..., -2, -1, 0, 1, 2...
+- Prime Numbers: Divisible only by 1 and itself.
+- Composite Numbers: More than 2 factors.
+
+Divisibility Rules:
+- By 2: Last digit even.
+- By 3: Sum of digits divisible by 3.
+- By 5: Last digit 0 or 5.
+- By 9: Sum of digits divisible by 9.
+- By 11: Alternating digit sum difference = 0 or multiple of 11.
+
+HCF and LCM:
+- HCF: Largest number dividing all given numbers.
+- LCM: Smallest number divisible by all given numbers.
+- HCF x LCM = Product of two numbers.
+
+PERCENTAGES
+------------
+- Percentage = (Part / Whole) x 100
+- % Increase = (Increase / Original) x 100
+- % Decrease = (Decrease / Original) x 100
+- Successive % change (a% then b%): Net = a + b + ab/100
+
+PROFIT AND LOSS
+----------------
+- Profit = SP - CP; Loss = CP - SP
+- Profit% = (Profit / CP) x 100
+- SP = CP x (1 + Profit%/100)
+- Discount% = (Discount / MP) x 100
+
+SIMPLE AND COMPOUND INTEREST
+------------------------------
+- SI = (P x R x T) / 100
+- CI Amount = P x (1 + R/100)^n
+- CI - SI (2 years) = P x (R/100)^2
+
+RATIO AND PROPORTION
+---------------------
+- a:b = c:d implies ad = bc
+- Alligation Rule: Ratio = (Higher - Mean) : (Mean - Lower)
+
+TIME AND WORK
+--------------
+- A does work in n days => 1-day work = 1/n
+- A and B together: 1/x = 1/a + 1/b
+- LCM method: Total work = LCM(a, b)
+
+TIME, SPEED AND DISTANCE
+--------------------------
+- Speed = Distance / Time
+- Average Speed = Total Distance / Total Time
+- Relative Speed (same dir) = |S1 - S2|; (opposite dir) = S1 + S2
+- Train crossing pole: Time = Length / Speed
+- Train crossing platform: Time = (Length of train + Length of platform) / Speed
+
+PIPES AND CISTERNS
+-------------------
+- Pipe A fills in a hours: fills 1/a per hour
+- Pipe B empties in b hours: empties 1/b per hour
+- Net rate = 1/a - 1/b
+
+AGES PROBLEMS
+--------------
+- Set up equations based on present and future/past ages.
+- Let present age = x, solve algebraically.
+
+PERMUTATION AND COMBINATION
+-----------------------------
+- nPr = n! / (n-r)!  (arrangements, order matters)
+- nCr = n! / (r! x (n-r)!)  (selections, order does not matter)
+- Circular permutation: (n-1)!
+
+PROBABILITY
+------------
+- P(E) = Favorable outcomes / Total outcomes
+- P(A and B) = P(A) x P(B) for independent events
+- P(A or B) = P(A) + P(B) - P(A and B)
+- Complement: P(E') = 1 - P(E)
+
+SERIES AND SEQUENCES
+---------------------
+- AP: a, a+d, a+2d... Sum = n/2 x (2a + (n-1)d)
+- GP: a, ar, ar^2... Sum = a(r^n - 1)/(r - 1)
+
+LOGICAL REASONING
+------------------
+Types of Reasoning Questions:
+- Syllogisms: Deduce conclusions from statements using Venn diagrams.
+- Blood Relations: Decode family relationships.
+- Direction Sense: Track direction after turns.
+- Coding-Decoding: Decode patterns in letter/number codes.
+- Number Series: Find the missing number.
+- Seating Arrangement: Linear or circular arrangement puzzles.
+- Puzzles: Data arrangement, floor-based, comparison-based.
+
+Tips for Syllogisms:
+- Draw Venn diagrams for All, Some, No statements.
+- Check both conclusions carefully.
+
+VERBAL ABILITY
+---------------
+- Reading Comprehension: Read passage and answer questions.
+- Synonyms and Antonyms: Build vocabulary daily.
+- Fill in the Blanks: Grammar and vocabulary.
+- Sentence Correction: Identify grammatical errors.
+- Para Jumbles: Arrange sentences to form coherent paragraph.
+- Idioms and Phrases: Learn common expressions.
+
+Study Tips for Aptitude:
+- Practice 20-30 questions daily.
+- Learn multiplication tables up to 20 and squares up to 30.
+- Use shortcut formulas to save time.
+- Practice previous year placement papers.
+- Time yourself during practice to improve speed.
+- Focus on accuracy first, then speed.
+- Revise weak areas daily.
+- Common topics in top companies: Percentages, Profit/Loss, Time-Speed-Distance, Permutation-Combination, Probability.

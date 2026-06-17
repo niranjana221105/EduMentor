@@ -1,0 +1,232 @@
+DATA STRUCTURES AND ALGORITHMS (DSA) - STUDY NOTES
+====================================================
+
+INTRODUCTION
+-------------
+Data Structures are ways of organizing and storing data so that they can be accessed and modified efficiently. Algorithms are step-by-step instructions for solving problems.
+
+Why DSA?
+- Efficient data storage and retrieval.
+- Optimize time and space complexity.
+- Foundation for competitive programming and software engineering.
+
+Time Complexity (Big O Notation):
+- O(1): Constant time
+- O(log n): Logarithmic time
+- O(n): Linear time
+- O(n log n): Linearithmic time
+- O(n²): Quadratic time
+- O(2ⁿ): Exponential time
+
+Space Complexity: Amount of memory an algorithm uses.
+
+ARRAYS
+-------
+- Fixed-size collection of elements of the same type.
+- Random access: O(1).
+- Insertion/Deletion: O(n).
+- Search (unsorted): O(n); Search (sorted, binary): O(log n).
+
+Operations: Traversal, Insertion, Deletion, Search, Sorting.
+
+LINKED LISTS
+-------------
+Types:
+- Singly Linked List: Each node has data and a pointer to next node.
+- Doubly Linked List: Each node has pointers to both next and previous.
+- Circular Linked List: Last node points to the first node.
+
+Operations & Complexities:
+- Insertion at head: O(1)
+- Insertion at tail: O(n) for singly, O(1) with tail pointer
+- Deletion at head: O(1)
+- Search: O(n)
+
+Advantages over Arrays: Dynamic size, efficient insertion/deletion.
+Disadvantages: No random access, extra memory for pointers.
+
+STACKS
+-------
+- LIFO (Last In First Out) data structure.
+- Operations: push(), pop(), peek(), isEmpty().
+- All operations: O(1).
+
+Applications:
+- Function call stack.
+- Expression evaluation and conversion (Infix, Postfix, Prefix).
+- Undo/Redo operations.
+- Balanced parentheses checking.
+- Browser back button.
+
+QUEUES
+-------
+- FIFO (First In First Out) data structure.
+- Operations: enqueue(), dequeue(), front(), isEmpty().
+- All operations: O(1).
+
+Types:
+- Simple Queue: Basic FIFO.
+- Circular Queue: Rear connects back to front (avoids wasted space).
+- Priority Queue: Elements dequeued based on priority.
+- Deque (Double-Ended Queue): Insert/delete at both ends.
+
+Applications:
+- CPU scheduling.
+- Breadth-First Search (BFS).
+- Printer spooling.
+- Asynchronous data transfer.
+
+TREES
+------
+A tree is a hierarchical data structure with a root node and subtrees.
+
+Terminology:
+- Root: Topmost node.
+- Leaf: Node with no children.
+- Height: Longest path from root to leaf.
+- Depth: Distance from root to a node.
+- Degree: Number of children of a node.
+
+Binary Tree: Each node has at most 2 children.
+
+Types of Binary Trees:
+- Full Binary Tree: Every node has 0 or 2 children.
+- Complete Binary Tree: All levels filled except possibly the last.
+- Perfect Binary Tree: All internal nodes have 2 children; all leaves at same level.
+- Balanced Binary Tree: Height difference of left and right subtrees ≤ 1.
+- Skewed Tree: All nodes have only one child.
+
+Binary Tree Traversals:
+- Inorder (LNR): Left → Root → Right (gives sorted output for BST).
+- Preorder (NLR): Root → Left → Right (used for copying tree).
+- Postorder (LRN): Left → Right → Root (used for deleting tree).
+- Level Order: BFS; level by level.
+
+Binary Search Tree (BST):
+- Left subtree < root < right subtree.
+- Search: O(log n) average, O(n) worst.
+- Insert: O(log n) average.
+- Delete: O(log n) average.
+
+AVL Tree:
+- Self-balancing BST.
+- Balance factor = height(left) - height(right) must be -1, 0, or 1.
+- Rotations: LL, RR, LR, RL.
+
+Red-Black Tree:
+- Self-balancing BST with coloring rules.
+- Used in Java TreeMap, C++ map.
+
+Heap:
+- Complete binary tree.
+- Max Heap: Parent ≥ children.
+- Min Heap: Parent ≤ children.
+- Insert: O(log n); Delete: O(log n); Find Max/Min: O(1).
+- Used in Priority Queue, Heap Sort.
+
+Trie:
+- Tree for storing strings character by character.
+- Used for autocomplete, spell checking, IP routing.
+- Search: O(L) where L = length of string.
+
+GRAPHS
+-------
+A graph is a collection of vertices (nodes) and edges.
+
+Types:
+- Directed Graph (Digraph): Edges have direction.
+- Undirected Graph: Edges have no direction.
+- Weighted Graph: Edges have weights.
+- Connected Graph: There's a path between every pair of vertices.
+- Cyclic / Acyclic Graph: Contains / does not contain cycles.
+- DAG (Directed Acyclic Graph): Used in scheduling.
+
+Representation:
+- Adjacency Matrix: O(V²) space; O(1) edge lookup.
+- Adjacency List: O(V+E) space; O(degree) edge lookup.
+
+Graph Traversals:
+- BFS (Breadth-First Search): Uses queue; O(V+E); finds shortest path in unweighted graph.
+- DFS (Depth-First Search): Uses stack/recursion; O(V+E); detects cycles.
+
+Shortest Path Algorithms:
+- Dijkstra's Algorithm: Single source, non-negative weights; O((V+E) log V).
+- Bellman-Ford: Single source, handles negative weights; O(VE).
+- Floyd-Warshall: All-pairs shortest path; O(V³).
+
+Minimum Spanning Tree (MST):
+- Kruskal's Algorithm: Sort edges by weight, add if no cycle (Union-Find); O(E log E).
+- Prim's Algorithm: Start from a vertex, greedily add minimum edge; O(E log V).
+
+Topological Sort: Linear ordering of vertices in a DAG.
+
+SORTING ALGORITHMS
+-------------------
+1. Bubble Sort: Compare adjacent elements and swap; O(n²).
+2. Selection Sort: Find minimum, place at front; O(n²).
+3. Insertion Sort: Insert each element in sorted position; O(n²); O(n) best case.
+4. Merge Sort: Divide and conquer; O(n log n); stable; O(n) space.
+5. Quick Sort: Pivot-based partitioning; O(n log n) avg, O(n²) worst; in-place.
+6. Heap Sort: Build heap, extract max repeatedly; O(n log n); in-place; not stable.
+7. Counting Sort: Count occurrences; O(n+k); works on integers only.
+8. Radix Sort: Sort digit by digit; O(d·(n+k)).
+
+Stable Sort: Preserves relative order of equal elements (Merge Sort, Insertion Sort).
+
+SEARCHING ALGORITHMS
+---------------------
+- Linear Search: O(n); works on unsorted data.
+- Binary Search: O(log n); requires sorted data.
+- Ternary Search: O(log₃ n); divides into 3 parts.
+- Interpolation Search: O(log log n) for uniformly distributed data.
+
+DYNAMIC PROGRAMMING (DP)
+--------------------------
+DP solves problems by breaking them into overlapping subproblems and storing results.
+
+Key Concepts:
+- Memoization (Top-Down): Recursion + cache.
+- Tabulation (Bottom-Up): Iterative + table.
+- Optimal Substructure: Optimal solution contains optimal solutions to subproblems.
+- Overlapping Subproblems: Same subproblems solved multiple times.
+
+Classic DP Problems:
+- 0/1 Knapsack: Select items with max value not exceeding weight limit.
+- Longest Common Subsequence (LCS).
+- Longest Increasing Subsequence (LIS).
+- Coin Change Problem.
+- Matrix Chain Multiplication.
+- Edit Distance.
+- Fibonacci with memoization.
+
+GREEDY ALGORITHMS
+------------------
+Greedy algorithms make locally optimal choices at each step.
+
+When to use: When local optimum leads to global optimum.
+
+Examples:
+- Activity Selection Problem.
+- Huffman Coding.
+- Fractional Knapsack.
+- Dijkstra's Algorithm.
+- Kruskal's and Prim's MST.
+
+HASHING
+--------
+- Hash Function: Maps keys to array indices.
+- Hash Table: Array + hash function.
+- Collision: Two keys map to same index.
+- Collision Resolution:
+  - Chaining: Linked list at each bucket.
+  - Open Addressing: Probe for next empty slot (Linear, Quadratic, Double Hashing).
+
+Average case for search/insert/delete: O(1).
+
+Study Tips for DSA:
+- Solve at least 2-3 problems daily on LeetCode/HackerRank.
+- Start with arrays, then linked lists, trees, graphs.
+- Understand time and space complexity for every algorithm.
+- Practice implementing trees and graphs from scratch.
+- Focus on DP patterns: knapsack, LCS, LIS, coin change.
+- For interviews: Master BFS, DFS, Binary Search, Sliding Window, Two Pointers.

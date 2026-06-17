@@ -1,0 +1,207 @@
+MACHINE LEARNING (ML) - STUDY NOTES
+=====================================
+
+INTRODUCTION
+-------------
+Machine Learning is a subset of Artificial Intelligence that enables systems to learn from data and improve their performance without being explicitly programmed.
+
+Types of Machine Learning:
+1. Supervised Learning: Learning from labeled training data.
+   - Classification: Predict category (e.g., spam/not spam).
+   - Regression: Predict continuous value (e.g., house price).
+
+2. Unsupervised Learning: Learning from unlabeled data.
+   - Clustering: Group similar data points.
+   - Dimensionality Reduction: Reduce features.
+   - Association: Find relationships between variables.
+
+3. Semi-Supervised Learning: Mix of labeled and unlabeled data.
+
+4. Reinforcement Learning: Agent learns by interacting with environment, receiving rewards/penalties.
+
+5. Self-Supervised Learning: Model generates labels from input data.
+
+ML PIPELINE
+------------
+1. Data Collection
+2. Data Preprocessing (cleaning, encoding, scaling)
+3. Exploratory Data Analysis (EDA)
+4. Feature Engineering / Selection
+5. Model Selection
+6. Training
+7. Evaluation
+8. Hyperparameter Tuning
+9. Deployment
+10. Monitoring
+
+DATA PREPROCESSING
+-------------------
+Handling Missing Values:
+- Remove rows/columns with missing data.
+- Impute with mean, median, mode.
+- Use predictive imputation.
+
+Encoding Categorical Variables:
+- Label Encoding: Assign numeric label to each category.
+- One-Hot Encoding: Binary column for each category.
+- Ordinal Encoding: Ordered mapping.
+
+Feature Scaling:
+- Min-Max Normalization: Scales to [0, 1]. x' = (x - min)/(max - min).
+- Standardization (Z-score): Mean=0, Std=1. x' = (x - μ)/σ.
+- Robust Scaling: Uses median and IQR; handles outliers.
+
+Train-Test Split: Typically 80% train, 20% test. Use stratified split for imbalanced datasets.
+Cross-Validation: K-Fold CV – train on k-1 folds, validate on 1 fold; repeat k times.
+
+SUPERVISED LEARNING ALGORITHMS
+--------------------------------
+
+Linear Regression:
+- Predicts continuous output.
+- Equation: y = mx + b.
+- Loss: Mean Squared Error (MSE).
+- Assumptions: Linearity, independence, homoscedasticity, normality.
+
+Logistic Regression:
+- Binary classification.
+- Uses sigmoid function: σ(z) = 1/(1 + e^(-z)).
+- Output: Probability between 0 and 1.
+- Loss: Binary Cross-Entropy.
+
+Decision Tree:
+- Tree structure with nodes as features and leaves as predictions.
+- Splitting criteria: Gini Impurity, Information Gain (Entropy).
+- Prone to overfitting; handle with pruning or max depth.
+
+Random Forest:
+- Ensemble of Decision Trees using bagging.
+- Each tree trained on random subset of data and features.
+- Final prediction: majority vote (classification) or average (regression).
+- Reduces overfitting; robust to noise.
+
+Support Vector Machine (SVM):
+- Finds optimal hyperplane maximizing margin between classes.
+- Support Vectors: Data points closest to hyperplane.
+- Kernel Trick: Maps data to higher dimension (Linear, RBF, Polynomial).
+- Effective in high-dimensional spaces.
+
+K-Nearest Neighbors (KNN):
+- Classifies based on majority vote of k nearest neighbors.
+- Distance metrics: Euclidean, Manhattan, Minkowski.
+- No training phase; lazy learner.
+- Sensitive to irrelevant features and scale.
+
+Naive Bayes:
+- Based on Bayes' theorem with independence assumption.
+- Fast, works well with text data.
+- Types: Gaussian, Multinomial, Bernoulli.
+
+Gradient Boosting:
+- Builds trees sequentially; each corrects errors of previous.
+- XGBoost, LightGBM, CatBoost are popular implementations.
+- Very powerful but slower to train.
+
+UNSUPERVISED LEARNING ALGORITHMS
+----------------------------------
+
+K-Means Clustering:
+- Partitions data into k clusters.
+- Algorithm: Initialize k centroids → assign points → update centroids → repeat.
+- Choose k with Elbow Method or Silhouette Score.
+
+Hierarchical Clustering:
+- Agglomerative (bottom-up): Start with each point as cluster, merge closest.
+- Divisive (top-down): Start with all points in one cluster, split.
+- Visualized using Dendrogram.
+
+DBSCAN:
+- Density-based clustering.
+- Does not require k; can find arbitrary shapes.
+- Parameters: epsilon (neighborhood radius), min_samples.
+
+PCA (Principal Component Analysis):
+- Reduces dimensionality while preserving variance.
+- Finds principal components (eigenvectors).
+- Applications: Visualization, noise reduction, preprocessing.
+
+NEURAL NETWORKS (Basics)
+--------------------------
+- Inspired by human brain.
+- Layers: Input → Hidden → Output.
+- Neuron: Weighted sum + activation function.
+- Activation Functions: Sigmoid, ReLU, Tanh, Softmax.
+- Backpropagation: Compute gradients and update weights.
+- Loss Functions: MSE (regression), Cross-Entropy (classification).
+- Optimizers: SGD, Adam, RMSprop.
+
+MODEL EVALUATION
+-----------------
+
+Classification Metrics:
+- Accuracy = (TP + TN) / Total
+- Precision = TP / (TP + FP) – "Of predicted positives, how many are correct?"
+- Recall = TP / (TP + FN) – "Of actual positives, how many are found?"
+- F1 Score = 2 × (Precision × Recall) / (Precision + Recall)
+- AUC-ROC: Area under the ROC curve; measures discriminability.
+- Confusion Matrix: Shows TP, TN, FP, FN.
+
+Regression Metrics:
+- MAE (Mean Absolute Error): Average absolute difference.
+- MSE (Mean Squared Error): Average squared difference.
+- RMSE: Square root of MSE.
+- R² Score: Proportion of variance explained by the model.
+
+OVERFITTING AND UNDERFITTING
+------------------------------
+- Overfitting: Model performs well on training data but poorly on test data.
+  - Solutions: Regularization (L1/L2), Dropout, Cross-Validation, More data, Pruning.
+- Underfitting: Model is too simple to capture patterns.
+  - Solutions: More complex model, More features, Reduce regularization.
+
+Bias-Variance Tradeoff:
+- High Bias = Underfitting.
+- High Variance = Overfitting.
+- Goal: Find the sweet spot with low bias and low variance.
+
+REGULARIZATION
+---------------
+- L1 (Lasso): Adds |w| penalty; drives some weights to zero (feature selection).
+- L2 (Ridge): Adds w² penalty; shrinks weights but not to zero.
+- Elastic Net: Combination of L1 and L2.
+
+FEATURE ENGINEERING
+--------------------
+- Feature Selection: Remove irrelevant features.
+  - Filter Methods: Correlation, Chi-Square, ANOVA.
+  - Wrapper Methods: RFE (Recursive Feature Elimination).
+  - Embedded Methods: Lasso, Tree-based importance.
+- Feature Extraction: Create new features from existing.
+- Feature Creation: Domain knowledge-based new features.
+
+HYPERPARAMETER TUNING
+----------------------
+- Grid Search: Exhaustive search over specified values.
+- Random Search: Random sampling of hyperparameter space.
+- Bayesian Optimization: Probabilistic model to find optimal hyperparameters.
+- Cross-Validation: Evaluate generalization performance.
+
+IMPORTANT ALGORITHMS COMPARISON
+---------------------------------
+Algorithm       | Training   | Prediction | Interpretable | Handles Non-linearity
+----------------|------------|------------|---------------|---------------------
+Linear Reg.     | Fast       | Fast       | Yes           | No
+Logistic Reg.   | Fast       | Fast       | Yes           | No (with kernels: Yes)
+Decision Tree   | Fast       | Fast       | Yes           | Yes
+Random Forest   | Slow       | Medium     | No            | Yes
+SVM             | Slow       | Fast       | No            | Yes (with kernel)
+KNN             | None       | Slow       | Yes           | Yes
+Neural Network  | Very Slow  | Fast       | No            | Yes
+
+Study Tips for Machine Learning:
+- Implement algorithms from scratch in Python first.
+- Learn scikit-learn library thoroughly.
+- Practice on Kaggle datasets.
+- Understand the math behind gradient descent.
+- Focus on evaluation metrics and when to use which one.
+- Learn feature engineering as it improves model accuracy the most.

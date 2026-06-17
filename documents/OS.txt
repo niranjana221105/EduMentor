@@ -1,0 +1,226 @@
+OPERATING SYSTEMS (OS) - STUDY NOTES
+=====================================
+
+INTRODUCTION
+-------------
+An Operating System (OS) is system software that manages computer hardware and software resources and provides common services for computer programs.
+
+Functions of OS:
+- Process Management
+- Memory Management
+- File System Management
+- Device Management
+- Security and Protection
+- User Interface
+
+Types of OS:
+- Batch OS: Jobs collected and processed in batches.
+- Time-Sharing OS: Multiple users share CPU time.
+- Real-Time OS (RTOS): Guarantees response within strict time constraints.
+- Distributed OS: Manages a group of networked computers.
+- Embedded OS: Designed for embedded systems (e.g., RTOS in appliances).
+- Multi-Processing OS: Uses multiple CPUs.
+
+PROCESS MANAGEMENT
+-------------------
+A process is a program in execution. It is an instance of a program.
+
+Process States:
+- New: Process is being created.
+- Ready: Process is waiting to be assigned to a processor.
+- Running: Instructions are being executed.
+- Waiting (Blocked): Process is waiting for an event.
+- Terminated: Process has finished execution.
+
+Process Control Block (PCB):
+- Contains process state, program counter, CPU registers, memory limits, open files, etc.
+
+Context Switching:
+- Switching CPU from one process to another.
+- Saves state of the current process and loads state of the next process.
+
+Threads:
+- A thread is the smallest unit of CPU execution.
+- Multi-threading: Multiple threads within a single process.
+- Benefits: Resource sharing, faster context switch, improved responsiveness.
+
+CPU SCHEDULING
+---------------
+CPU scheduling determines which process runs at any given time.
+
+Scheduling Criteria:
+- CPU Utilization: Keep CPU as busy as possible.
+- Throughput: Number of processes completed per time unit.
+- Turnaround Time: Total time from submission to completion.
+- Waiting Time: Time spent in the ready queue.
+- Response Time: Time from submission until first response.
+
+Scheduling Algorithms:
+
+1. First Come First Served (FCFS):
+   - Non-preemptive; processes scheduled in arrival order.
+   - Simple but suffers from convoy effect.
+
+2. Shortest Job First (SJF):
+   - Non-preemptive; process with shortest burst time runs first.
+   - Optimal for minimizing average waiting time but requires knowing burst time in advance.
+
+3. Shortest Remaining Time First (SRTF):
+   - Preemptive version of SJF.
+   - Preempts current process if new process has shorter remaining time.
+
+4. Round Robin (RR):
+   - Each process gets a fixed time quantum.
+   - Preemptive; designed for time-sharing systems.
+   - Higher quantum → behaves like FCFS; smaller quantum → high overhead.
+
+5. Priority Scheduling:
+   - Each process assigned a priority; higher priority runs first.
+   - Can be preemptive or non-preemptive.
+   - Problem: Starvation; Solution: Aging (gradually increase priority of waiting processes).
+
+6. Multilevel Queue Scheduling:
+   - Ready queue divided into multiple queues (e.g., foreground, background).
+   - Each queue has its own scheduling algorithm.
+
+Gantt Chart: Visual representation of process execution timeline.
+
+PROCESS SYNCHRONIZATION
+-------------------------
+Problem: When multiple processes access shared data concurrently, inconsistencies can occur.
+
+Race Condition: Outcome depends on the order of execution.
+
+Critical Section Problem:
+- Critical Section: Code segment accessing shared resources.
+- Requirements: Mutual Exclusion, Progress, Bounded Waiting.
+
+Solutions:
+- Peterson's Solution: Software-based solution for two processes.
+- Mutex Locks: Process acquires lock before entering critical section.
+- Semaphores: Counting variable (wait and signal operations).
+  - Binary Semaphore (Mutex): 0 or 1.
+  - Counting Semaphore: Integer value.
+- Monitors: High-level synchronization construct.
+
+Classic Synchronization Problems:
+- Producer-Consumer Problem: Producer adds items, consumer removes items from bounded buffer.
+- Reader-Writer Problem: Multiple readers can read simultaneously; writers need exclusive access.
+- Dining Philosophers Problem: N philosophers share N chopsticks; demonstrates deadlock and starvation.
+
+DEADLOCK
+---------
+A deadlock is a situation where a set of processes are blocked, each waiting for a resource held by another process in the set.
+
+Conditions for Deadlock (Coffman Conditions):
+- Mutual Exclusion: At least one resource is non-shareable.
+- Hold and Wait: A process holds at least one resource and waits for more.
+- No Preemption: Resources cannot be forcibly taken.
+- Circular Wait: A circular chain of processes waiting for resources.
+
+Deadlock Handling:
+1. Prevention: Ensure at least one Coffman condition cannot hold.
+2. Avoidance: Use Banker's Algorithm to check safe state before allocation.
+3. Detection: Allow deadlock, detect it with Resource Allocation Graph (RAG).
+4. Recovery: Kill processes or preempt resources.
+
+Banker's Algorithm:
+- Checks if a resource allocation leaves the system in a safe state.
+- A state is safe if there exists a sequence in which all processes can complete.
+
+MEMORY MANAGEMENT
+------------------
+Memory management manages the primary memory (RAM).
+
+Logical vs Physical Address:
+- Logical Address: Generated by CPU; also called virtual address.
+- Physical Address: Actual location in memory.
+- Memory Management Unit (MMU): Maps logical to physical addresses.
+
+Contiguous Memory Allocation:
+- Fixed Partitioning: Memory divided into fixed-size partitions.
+- Variable Partitioning: Partitions created based on process size.
+- Fragmentation:
+  - Internal: Wasted space inside allocated partition.
+  - External: Wasted space outside partitions (non-contiguous free blocks).
+
+Paging:
+- Physical memory divided into fixed-size frames.
+- Logical memory divided into fixed-size pages.
+- Page table maps page numbers to frame numbers.
+- Eliminates external fragmentation; may have internal fragmentation.
+
+Segmentation:
+- Memory divided into variable-size segments (code, data, stack).
+- Each segment has a base and limit.
+- May cause external fragmentation.
+
+Virtual Memory:
+- Allows execution of processes not completely in memory.
+- Uses disk space as extension of RAM.
+- Demand Paging: Load pages only when needed.
+
+Page Replacement Algorithms:
+- FIFO: Oldest page replaced first.
+- Optimal (OPT): Replace page not used for the longest future time. (Theoretical best)
+- LRU (Least Recently Used): Replace page not used for the longest past time.
+- LFU (Least Frequently Used): Replace page with lowest access frequency.
+- Clock Algorithm: Circular queue with reference bits.
+
+Thrashing:
+- Process spends more time paging than executing.
+- Caused by insufficient frames.
+- Solution: Working Set Model, Page Fault Frequency.
+
+FILE SYSTEM
+------------
+A file system organizes and stores files on storage devices.
+
+File Operations: Create, Read, Write, Delete, Open, Close, Seek.
+
+File Attributes: Name, Type, Size, Location, Protection, Timestamps.
+
+Directory Structure:
+- Single-Level: One directory for all files.
+- Two-Level: Separate directory for each user.
+- Tree-Structured: Hierarchical directories.
+- Acyclic Graph: Shared subdirectories.
+- General Graph: Allows cycles.
+
+File Allocation Methods:
+- Contiguous Allocation: Files stored in consecutive blocks. Fast but causes fragmentation.
+- Linked Allocation: Each block has a pointer to the next. No fragmentation but slow random access.
+- Indexed Allocation: Index block contains pointers to all file blocks.
+
+Disk Scheduling Algorithms:
+- FCFS: Service requests in arrival order.
+- SSTF (Shortest Seek Time First): Service nearest request first.
+- SCAN (Elevator): Move arm back and forth, servicing requests along the way.
+- C-SCAN: Like SCAN but only services in one direction.
+- LOOK / C-LOOK: Like SCAN/C-SCAN but arm goes only as far as last request.
+
+I/O MANAGEMENT
+---------------
+- Polling: CPU constantly checks device status.
+- Interrupt-Driven: Device interrupts CPU when ready.
+- DMA (Direct Memory Access): Device transfers data directly to memory without CPU involvement.
+
+SYSTEM CALLS
+-------------
+System calls provide interface between user programs and OS.
+Types: Process Control, File Management, Device Management, Information Maintenance, Communication.
+
+Examples:
+- fork(): Creates a new process.
+- exec(): Replaces process image.
+- exit(): Terminates a process.
+- wait(): Parent waits for child process.
+- open(), read(), write(), close(): File operations.
+- malloc(), free(): Memory allocation.
+
+Study Tips for OS:
+- Practice drawing Gantt charts for CPU scheduling.
+- Memorize Banker's Algorithm steps.
+- Understand page replacement with numerical examples.
+- Learn all disk scheduling algorithms with examples.
+- Focus on deadlock conditions and their solutions.

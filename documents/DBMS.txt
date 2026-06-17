@@ -1,0 +1,224 @@
+DATABASE MANAGEMENT SYSTEMS (DBMS) - STUDY NOTES
+=================================================
+
+INTRODUCTION TO DBMS
+---------------------
+A Database Management System (DBMS) is software that manages a collection of interrelated data and provides an environment for storing and retrieving data efficiently. It provides mechanisms to store, retrieve, and manipulate data while ensuring data integrity, security, and consistency.
+
+Types of DBMS:
+- Hierarchical DBMS: Data is organized in a tree structure.
+- Network DBMS: Data is organized in a graph structure.
+- Relational DBMS (RDBMS): Data is organized in tables (most widely used).
+- Object-Oriented DBMS: Data is stored as objects.
+- NoSQL DBMS: Non-relational, used for big data (MongoDB, Cassandra).
+
+DBMS vs File System:
+- DBMS supports concurrent access control; file systems do not.
+- DBMS reduces data redundancy through normalization.
+- DBMS ensures data integrity through constraints.
+- DBMS provides crash recovery; file systems require manual recovery.
+
+ER MODEL (Entity-Relationship Model)
+--------------------------------------
+The ER model is a conceptual data model that describes the structure of a database.
+
+Key Components:
+- Entity: A real-world object (e.g., Student, Course).
+- Attribute: Properties of an entity (e.g., Name, Roll Number).
+- Relationship: Association between entities (e.g., Student enrolls in Course).
+
+Types of Attributes:
+- Simple: Cannot be divided (e.g., Age).
+- Composite: Can be divided (e.g., Name → First Name, Last Name).
+- Derived: Computed from other attributes (e.g., Age from DOB).
+- Multi-valued: Can have multiple values (e.g., Phone Numbers).
+
+Cardinality:
+- One-to-One (1:1)
+- One-to-Many (1:N)
+- Many-to-Many (M:N)
+
+RELATIONAL MODEL
+-----------------
+- Relation (Table): A 2D table with rows and columns.
+- Tuple: A row in a table.
+- Attribute: A column in a table.
+- Domain: Set of valid values for an attribute.
+- Degree: Number of attributes in a relation.
+- Cardinality: Number of tuples in a relation.
+
+Keys:
+- Super Key: Any combination of attributes that uniquely identifies a tuple.
+- Candidate Key: Minimal super key.
+- Primary Key: Selected candidate key to uniquely identify tuples.
+- Foreign Key: An attribute that references the primary key of another table.
+- Composite Key: Primary key formed by two or more attributes.
+- Alternate Key: Candidate key not chosen as primary key.
+
+NORMALIZATION
+--------------
+Normalization is the process of organizing data to reduce redundancy and improve data integrity.
+
+First Normal Form (1NF):
+- All attributes must be atomic (no multi-valued or composite attributes).
+- Each row must be unique (must have a primary key).
+
+Second Normal Form (2NF):
+- Must be in 1NF.
+- No partial dependency (every non-key attribute must depend on the whole primary key).
+
+Third Normal Form (3NF):
+- Must be in 2NF.
+- No transitive dependency (non-key attributes must not depend on other non-key attributes).
+
+Boyce-Codd Normal Form (BCNF):
+- Stronger version of 3NF.
+- For every functional dependency X → Y, X must be a super key.
+
+Fourth Normal Form (4NF):
+- Must be in BCNF.
+- No multi-valued dependencies.
+
+Fifth Normal Form (5NF):
+- Must be in 4NF.
+- No join dependency.
+
+SQL - STRUCTURED QUERY LANGUAGE
+---------------------------------
+SQL is the standard language for relational database management.
+
+DDL (Data Definition Language):
+- CREATE TABLE: Creates a new table.
+- ALTER TABLE: Modifies an existing table.
+- DROP TABLE: Deletes a table.
+- TRUNCATE: Removes all rows from a table.
+
+DML (Data Manipulation Language):
+- SELECT: Retrieves data.
+- INSERT INTO: Inserts new rows.
+- UPDATE: Modifies existing rows.
+- DELETE: Removes rows.
+
+DCL (Data Control Language):
+- GRANT: Gives privileges to users.
+- REVOKE: Removes privileges.
+
+TCL (Transaction Control Language):
+- COMMIT: Saves transaction changes permanently.
+- ROLLBACK: Undoes transaction changes.
+- SAVEPOINT: Sets a save point within a transaction.
+
+SQL Joins:
+- INNER JOIN: Returns rows where there is a match in both tables.
+- LEFT JOIN: Returns all rows from left table, matched rows from right.
+- RIGHT JOIN: Returns all rows from right table, matched rows from left.
+- FULL OUTER JOIN: Returns rows when there is a match in either table.
+- SELF JOIN: A table joined with itself.
+- CROSS JOIN: Returns Cartesian product of both tables.
+
+SQL Aggregate Functions:
+- COUNT(): Counts the number of rows.
+- SUM(): Returns the sum of a column.
+- AVG(): Returns the average value.
+- MAX(): Returns the maximum value.
+- MIN(): Returns the minimum value.
+
+SQL Clauses:
+- WHERE: Filters rows based on a condition.
+- GROUP BY: Groups rows sharing a common value.
+- HAVING: Filters groups based on a condition (used with GROUP BY).
+- ORDER BY: Sorts the result set.
+- LIMIT / TOP: Restricts the number of rows returned.
+
+TRANSACTIONS
+-------------
+A transaction is a sequence of operations performed as a single logical unit of work.
+
+ACID Properties:
+- Atomicity: Either all operations succeed or none do.
+- Consistency: Database must remain consistent before and after a transaction.
+- Isolation: Concurrent transactions must not interfere with each other.
+- Durability: Committed changes must persist even after system failures.
+
+Transaction States:
+- Active: The transaction is executing.
+- Partially Committed: After final operation executes.
+- Committed: After successful completion.
+- Failed: When an error occurs.
+- Aborted: After rollback.
+
+CONCURRENCY CONTROL
+--------------------
+Concurrency control ensures correctness when multiple transactions execute simultaneously.
+
+Problems:
+- Dirty Read: Reading uncommitted data from another transaction.
+- Non-Repeatable Read: Reading different values in the same transaction.
+- Phantom Read: New rows appear in repeated queries.
+
+Solutions:
+- Locking: Shared locks (read) and Exclusive locks (write).
+- Two-Phase Locking (2PL): Growing phase (acquire locks) and Shrinking phase (release locks).
+- Timestamp Ordering: Transactions ordered by timestamp.
+- MVCC: Multiple versions of data maintained.
+
+Deadlock:
+- Occurs when two or more transactions wait for each other's locks.
+- Detection: Wait-for graph.
+- Prevention: Wound-Wait, Wait-Die schemes.
+
+INDEXING
+---------
+An index is a data structure that speeds up data retrieval.
+
+Types:
+- Primary Index: Created on ordered data file; one entry per block.
+- Secondary Index: Created on non-ordering field.
+- Clustering Index: Groups rows with the same column value.
+- Dense Index: One index entry per record.
+- Sparse Index: One index entry per block.
+
+B-Tree and B+ Tree:
+- B-Tree: Data stored in internal and leaf nodes.
+- B+ Tree: Data stored only in leaf nodes; leaf nodes linked for sequential access.
+- B+ Trees are preferred for database indexing.
+
+STORAGE AND FILE ORGANIZATION
+-------------------------------
+- Heap File: Unordered records.
+- Sequential File: Records sorted by a key.
+- Hashing: Records stored using hash function on key.
+- Clustered File: Related records from multiple tables stored together.
+
+QUERY PROCESSING AND OPTIMIZATION
+-----------------------------------
+Query Processing Steps:
+1. Parsing and Translation
+2. Optimization
+3. Evaluation
+
+Cost-Based Optimization: Chooses the execution plan with minimum cost.
+Rule-Based Optimization: Applies heuristic rules to transform queries.
+
+Common Interview Questions on DBMS:
+Q: What is a primary key?
+A: A unique identifier for each record in a table that cannot be NULL.
+
+Q: What is the difference between DELETE and TRUNCATE?
+A: DELETE removes specific rows with WHERE clause and can be rolled back. TRUNCATE removes all rows and cannot be rolled back.
+
+Q: What is a view?
+A: A virtual table based on the result of an SQL query. It does not store data itself.
+
+Q: Explain the difference between HAVING and WHERE.
+A: WHERE filters rows before grouping; HAVING filters groups after GROUP BY.
+
+Q: What is referential integrity?
+A: A constraint ensuring that a foreign key value matches an existing primary key value in the referenced table.
+
+Study Tips for DBMS:
+- Practice writing SQL queries daily.
+- Understand normalization with examples.
+- Draw ER diagrams for real-world scenarios.
+- Focus on ACID properties and their importance.
+- Revise B+ Tree operations and indexing concepts.
